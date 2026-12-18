@@ -5,13 +5,13 @@ services:
     region: singapore
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: python3 arc.py
+    startCommand: python3 main.py
     envVars:
-      - key: APP_PORT
+      - key: PORT
         value: "8001"
-      - key: APP_CMD
-        value: "python3 app.py --port 8001"
       - key: HEALTH_PATH
         value: "/health"
       - key: STATE_PATH
         value: "data/farm_state.json"
+    healthCheckPath: /health
+    healthCheckTimeout: 30
