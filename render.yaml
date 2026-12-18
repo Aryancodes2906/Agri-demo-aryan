@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: agrisense-smart-farm
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 arc.py
+    envVars:
+      - key: APP_PORT
+        value: "8001"
+      - key: APP_CMD
+        value: "python3 app.py --port 8001"
+      - key: HEALTH_PATH
+        value: "/health"
+      - key: STATE_PATH
+        value: "data/farm_state.json"
