@@ -234,7 +234,7 @@ async def startup_event():
     take_snapshot()
 
 def main():
-    port = int(os.environ.get("PORT", 8001))
+    port = int(os.environ.get("PORT", 8000))
     logger.info(f"Starting AgriSense Dashboard on port {port}...")
     uvicorn.run(app, host="0.0.0.0", port=port, access_log=True, log_level="info")
 
